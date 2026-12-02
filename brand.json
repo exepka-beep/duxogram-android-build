@@ -1,0 +1,112 @@
+{
+  "_comment": "Единый конфиг бренда DuxoGram. Все скрипты ребрендинга читают этот файл. Меняешь бренд здесь — меняется везде.",
+  "product": {
+    "name": "DuxoGram",
+    "short_name": "DuxoGram",
+    "username_prefix": "duxogram",
+    "app_scheme": "duxogram",
+    "premium_name": "DuxoGram Premium",
+    "stars_name": "DuxoGram Stars",
+    "org_name": "DuxoGram"
+  },
+  "replace": {
+    "_comment": "Правила замены строк в текстовых ресурсах клиентов. Порядок важен: длинные раньше коротких.",
+    "_android_overlay": "Android-конвейер накладывает overlay XTree Gram, поэтому в текстовых ресурсах уже стоит 'Xtreegram' вместо 'Telegram'. Поэтому правил две группы: сначала снимаем следы XTree Gram, потом добираем то, что XTree Gram сам не тронул. В Java применяется только группа XTree Gram — правило 'Telegram' там опасно (идентификаторы, t.me-ссылки, telegram.org).",
+    "rules": [
+      {
+        "from": "XTree Gram",
+        "to": "DuxoGram",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "Xtreegram",
+        "to": "DuxoGram",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "XTREEGRAM",
+        "to": "NEONGRAM",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "Telegram",
+        "to": "DuxoGram",
+        "skip_after": [
+          ".org",
+          ".ORG"
+        ],
+        "skip_before": [
+          "/"
+        ]
+      },
+      {
+        "from": "TELEGRAM",
+        "to": "NEONGRAM",
+        "skip_after": [
+          ".ORG"
+        ],
+        "skip_before": [
+          "/"
+        ]
+      }
+    ]
+  },
+  "android": {
+    "_keystore_password_comment": "Пароля здесь НЕТ намеренно. Этот файл уезжает в публичный репозиторий сборки, а пароль ключа подписи — секрет. Он приходит на шаге ребрендинга: --keystore-password, переменная окружения ANDROID_KEYSTORE_PASSWORD или секрет GitHub ANDROID_KEYSTORE_PASSWORD. Локально пароль лежит в ../artifacts/KEYSTORE_INFO.txt.",
+    "app_name": "DuxoGram",
+    "app_name_beta": "DuxoGram Beta",
+    "package": "com.duxogram.messenger",
+    "namespace": "org.telegram.messenger.regular",
+    "flavor": "afat",
+    "keystore_file": "release.keystore",
+    "keystore_alias": "shapitogramkey",
+    "keystore_type": "PKCS12",
+    "keystore_keyalg": "RSA",
+    "keystore_keysize": 4096,
+    "keystore_validity_days": 10950,
+    "keystore_cert_sha256": "4A:AB:1A:40:0F:1E:AB:E5:4D:B1:AB:B1:41:BD:9F:C0:7D:68:1F:EC:54:71:5E:1B:1D:D5:16:B1:8F:DE:F3:6B"
+  },
+  "ios": {
+    "app_name": "DuxoGram",
+    "bundle_id": "com.duxogram.messenger"
+  },
+  "desktop": {
+    "app_name": "DuxoGram Desktop",
+    "short_app_name": "DuxoGram",
+    "application_name": "DuxoGramDesktop",
+    "company_name": "DuxoGram",
+    "bundle_id": "com.duxogram.desktop",
+    "linux_app_id": "com.duxogram.desktop"
+  },
+  "pc_client": {
+    "_comment": "ПК-версия делается как в XTree Gram: берётся ГОТОВЫЙ билд OwpenGram Desktop с GitHub-релизов (owpengram/owpengram-desktop-client), сборка НЕ нужна. Клиент подключается к серверу через Add server (host:port) и сам подтягивает RSA-ключ и имя с /owpengram/server-info.",
+    "distribution": "prebuilt",
+    "source_releases": "https://github.com/owpengram/owpengram-desktop-client/releases",
+    "exe_name": "DuxoGram.exe",
+    "server_name": "DuxoGram",
+    "server_description": "Self-hosted DuxoGram server.",
+    "server_icon_env": "TELESRV_OWPENGRAM_SERVER_ICON"
+  },
+  "server": {
+    "_comment": "DuxoGram: домена нет, клиент ходит на IP. Домен появится — заменить domain/base_url.",
+    "domain": "31.77.251.167",
+    "base_url": "https://duxogram.duckdns.org",
+    "web_base_url": "https://web-duxogram.duckdns.org",
+    "advertise_ip": "31.77.251.167",
+    "public_listen_host": "127.0.0.1",
+    "server_port": 2398,
+    "dc_id": 2,
+    "default_country_code": "US",
+    "websocket_allowed_origins": "https://web-duxogram.duckdns.org,https://duxogram.duckdns.org",
+    "image_prefix": "ghcr.io/iamxvbaba/gramsrv",
+    "image_tag": "main"
+  },
+  "telegram_bot": {
+    "_comment": "Бот в настоящем Telegram для релея OTP и магазина. Токен вписать после создания у @BotFather.",
+    "username": "DuxoGramAuth_bot",
+    "token": "PLACEHOLDER_BOT_TOKEN"
+  }
+}
